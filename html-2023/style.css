@@ -1,0 +1,58 @@
+body{
+ margin:0;
+ padding:0;
+/* background: url("city-cars-traffic-lights.jpeg");*/
+ background-size: cover;
+ background-repeat: no-repeat;
+ --primary-color: #ffbaba; /*prev: #c7efc3 */
+ --secondary-color: #f03a47; /*prev: #529cf5 */
+}
+.mobile{
+ width: 250px;
+ height: 400px;
+ border-top: 60px solid #fff;
+ border-bottom: 60px solid #fff;
+ border-left: 13px solid #fff;
+ border-right: 13px solid #fff;
+ background: url("download.jpg");
+ background-repeat: no-repeat;
+ background-size: 100% 100%;
+ float: right;
+ margin:50px 100px;
+ -webkit-border-radius: 30px;
+ -moz-border-radius: 30px;
+ -ms-border-radius: 30px;
+ -o-border-radius: 30px;
+ border-radius: 30px;
+ position: relative;
+ -webkit-box-shadow: 0 0 10px rgba(0,0,0,0.5);
+ box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+.mobile::after{
+ position: absolute;
+ content: "";
+ left: 40%;
+ width: 40px;
+ height: 40px;
+ -webkit-border-radius: 100%;
+ -moz-border-radius: 100%;
+ -ms-border-radius: 100%;
+ -o-border-radius: 100%;
+ border-radius: 100%;
+ border:2px outset #ccc;
+ bottom: -50px;
+}
+.mobile::before{
+ position: absolute;
+ content: "";
+ left: 40%;
+ width: 60px;
+ height: 4px;
+ background: #ccc;
+ -webkit-border-radius: 10px;
+ -moz-border-radius: 10px;
+ -ms-border-radius: 10px;
+ -o-border-radius: 10px;
+ border-radius: 10px;
+ top: -30px;
+}

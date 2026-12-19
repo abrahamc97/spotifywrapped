@@ -1,0 +1,50 @@
+#wrapper{
+    background-color:#291247;
+    font-family: "Montserrat", sans-serif;
+}
+.title{
+    text-align: center;
+    color: white;
+    font-family: 'Lobster', cursive;
+    font-size: 18pt;
+}
+.content{
+    padding-left: 7%;
+    padding-bottom: 8%;
+    color: #c7dbb0;
+}
+.left {
+    display: inline-block;
+    padding-right: 2%;
+}
+.right {
+    display: inline-block;
+}
+ul {
+    list-style: none;
+    font-size: 10pt;
+    padding: 0;
+    right: 20%;
+}
+img {
+    height: 70%;
+    width: 70%;
+    padding-left: 14%;
+    padding-top: 5%;
+}
+h4{
+    color: white;
+}
+.minutes-title .minutes {
+    font-size: 10pt !important;
+}
+.minutes-title {
+    color: white;
+}
+.bar-ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #c7dbb0;
+    height: 9%;
+}

@@ -3,6 +3,7 @@ from secret import client_id, client_secret, displayNames
 from spotipy.oauth2 import SpotifyClientCredentials, SpotifyOAuth
 import typing
 import operator
+from pprint import pprint
 
 class SpotifyHelper():
     def __init__(self):
@@ -32,6 +33,13 @@ class SpotifyHelper():
         playlists = self.sp.current_user_playlists()
 
         for i in range(0, len(playlists['items'])):
+            #print("len of playlists['items'] " + str(len(playlists['items'])))
+            #print(playlists['items'][i])
+            #print(playlists['items']) 
+            if(not playlists['items'][i]):
+                print("FOUND NONE OBJ IN getPlaylistIds")
+                continue            
+
             userInfo = playlists['items'][i]['owner']
             username = userInfo['id']
             # if(query in playlists['items'][i]['name']):
@@ -43,9 +51,11 @@ class SpotifyHelper():
             #     playlistIdList[playlists['items'][i]['name']] = miniDict
             #     print("total is " + str(playlists['items'][i]['tracks']['total']))
             displayName = displayNames.get(username)
-            if(displayName == 'Christin'):
+            if(displayName == 'Christin' and query in playlists['items'][i]['name']):
                 playlistId = playlists['items'][i]['id']
                 total = playlists['items'][i]['tracks']['total']
+                print("getPlaylistIds in ifcheck")
+                print("playlists name " + str(playlists['items'][i]['name']))
                 miniDict = {}
                 miniDict['id'] = playlistId
                 miniDict['num_songs'] = total
@@ -391,3 +401,30 @@ class SpotifyHelper():
         jasmine_playlists.update({'valence': average_valence})
 
         return christin_playlists, jasmine_playlists
+
+    def getUniqueContributors(self, tracks, topContributors):
+        '''
+        @name: getPopularContributors
+        @param: sp - the spotify wrapper object to access the api
+        @param: tracks - track items
+        @param: topContributors - top contributors list
+        @description: Return a dictionary about who added the most unique songs/artists
+        '''
+        unique_users = {}
+        for key, trackList in tracks.items():
+            for i in range(0, len(trackList)):
+                curTrack = trackList[i]
+                popularity = curTrack['track']['popularity']
+                userId = curTrack['added_by']['id']
+                displayName = displayNames.get(userId)
+                if displayName in unique_users:
+                    temp = {displayName: unique_users.get(displayName)+popularity}
+                    unique_users.update(temp)
+                else:
+                    unique_users[displayName] = popularity
+        key_list = list(unique_users.keys())
+        for i in range(0, len(unique_users)):
+            average_popularity = round(unique_users.get(key_list[i])/topContributors.get(key_list[i]),2)
+            unique_users.update({key_list[i]: average_popularity})
+        sorted_d = dict( sorted(unique_users.items(), key=operator.itemgetter(1),reverse=False))
+        return sorted_d

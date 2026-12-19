@@ -1,0 +1,72 @@
+Top month is 12.23 and 8.23
+
+Top five artists:
+Shiloh, 3
+SZA, 3
+Lara Andallo, 3
+Renee Rapp, 2
+Tate McRae, 2
+
+Top five genres
+Pop, 14
+Alternative r&b, 13
+Rap, 9
+Dance pop, 7
+r&b, 7
+
+533 total minutes of music
+189 different artists
+142 unique genres
+
+Top contributors:
+Neethu, 42
+Christin, 39
+Jasmine, 29
+Richu, 24
+Jon, 23
+Casey, 3
+Kailey, 2
+Mathews, 2
+
+Top explicit songs:
+Neethu, 14
+Jon, 10
+Richu, 10
+Jasmine, 7
+Christin, 6
+
+Top explicit songs per capita:
+Jon, 44%
+Richu, 42%
+Neethu, 33%
+Jasmine, 24%
+Christin, 15%
+
+Most unique artists added:
+Jon, 51.61
+Jasmine, 53.34 
+Christin, 53.95
+Neethu, 54.05
+Richu, 56.5
+Casey, 58.67
+Kailey, 70.5
+Mathews, 84.8
+
+Most Popular artists added:
+Mathews, 84.8
+Kailey, 70.5
+Casey, 58.67
+Richu, 56.5
+Neethu, 54.05
+Christin, 53.95
+Jasmine, 53.34
+Jon, 51.61
+
+Most songs added in winter/summer with 46
+
+Seasons ranked from highest to lowest energy/hype/positive:
+
+Spring
+Fall
+Summer
+Winter

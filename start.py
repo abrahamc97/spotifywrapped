@@ -6,7 +6,7 @@ if(__name__ == "__main__"):
     print("trying to setup spotify api...")
     #sp = createSpotifyEnv(client_id, client_secret)
     print("initialized spotify api")
-    ids = wrapper.getPlaylistIds("21")
+    ids = wrapper.getPlaylistIds(".24") #.22
     topMonth = wrapper.getMonthWithMostSongs(ids)
     print("top month is " + topMonth)
 
@@ -27,6 +27,9 @@ if(__name__ == "__main__"):
     topFiveGenre, genreDict = wrapper.getTopFiveGenres(artistStr)
     print("top five genres...")
     print(topFiveGenre)
+    print("ALL GENRES")
+    print(genreDict)
+
 
     totalMintues = wrapper.getTotalMinutesAdded(tracks)
     print("%d total minutes of music added." % totalMintues)
@@ -37,6 +40,10 @@ if(__name__ == "__main__"):
     topContributors = wrapper.getTopContributors(tracks)
     print("Top Contributors:")
     print(topContributors)
+
+    topUniqueContributors = wrapper.getUniqueContributors(tracks, topContributors)
+    print("Top Unique Contributors")
+    print(topUniqueContributors)    
 
     uniqueGenres = wrapper.getUniqueGenresCount(genreDict)
     print("Number of unique genres:", uniqueGenres)
